@@ -3,13 +3,15 @@
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\EventController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Мероприятия (пока заглушки)
+// Мероприятия
 Route::get('/events', fn () => 'Мероприятия')->name('events.index');
-Route::get('/events/{id}', fn ($id) => 'Мероприятие '.$id)->name('events.show');
+Route::get('/events/{id}', [EventController::class, 'show'])->name('events.show');
+Route::post('/events/{id}/register', [EventController::class, 'register'])->name('events.register');
 
 // Новости
 Route::get('/news', fn () => 'Новости')->name('news.index');
