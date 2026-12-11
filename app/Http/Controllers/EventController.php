@@ -6,9 +6,13 @@ use Illuminate\Http\Request;
 
 class EventController extends Controller
 {
+    public function index()
+    {
+        return view('events.index');
+    }
+
     public function show($id)
     {
-        // Пока демо-данные внутри blade; позже — из БД
         return view('events.show', ['event' => [
             'id' => $id,
             'title' => 'Помощь приюту для животных',
@@ -37,7 +41,6 @@ class EventController extends Controller
 
     public function register(Request $request, $id)
     {
-        // позже: запись в event_registrations
         return back()->with('success', 'Вы записаны на мероприятие');
     }
 }

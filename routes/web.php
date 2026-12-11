@@ -9,12 +9,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Мероприятия
-Route::get('/events', fn () => 'Мероприятия')->name('events.index');
+Route::get('/events', [EventController::class, 'index'])->name('events.index');
 Route::get('/events/{id}', [EventController::class, 'show'])->name('events.show');
 Route::post('/events/{id}/register', [EventController::class, 'register'])->name('events.register');
 
 // Новости
-Route::get('/news', fn () => 'Новости')->name('news.index');
+Route::get('/news', [NewsController::class, 'index'])->name('news.index');
 Route::get('/news/{id}', [NewsController::class, 'show'])->name('news.show');
 
 // Авторизация
