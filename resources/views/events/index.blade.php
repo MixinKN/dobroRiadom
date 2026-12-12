@@ -4,18 +4,6 @@
 @section('title', 'Мероприятия — Добро рядом')
 
 @section('content')
-    @php
-        $categories = $categories ?? ['Все', 'Экология', 'Животные', 'Социальная'];
-        $activeCategory = $activeCategory ?? 'Все';
-        $events = $events ?? [
-            ['id' => 1, 'title' => 'Помощь приюту «Друг»', 'date' => '12 ноя', 'seats' => 10, 'image' => null],
-            ['id' => 2, 'title' => 'Уборка парка Сокольники', 'date' => '15 ноя', 'seats' => 9, 'image' => null],
-            ['id' => 3, 'title' => 'Детский праздник в центре', 'date' => '20 ноя', 'seats' => 8, 'image' => null],
-            ['id' => 4, 'title' => 'Сбор вещей для нуждающихся', 'date' => '22 ноя', 'seats' => 7, 'image' => null],
-            ['id' => 5, 'title' => 'Экологический субботник', 'date' => '25 ноя', 'seats' => 6, 'image' => null],
-            ['id' => 6, 'title' => 'Помощь пожилым', 'date' => '28 ноя', 'seats' => 5, 'image' => null],
-        ];
-    @endphp
 
     <div class="min-h-screen bg-[#F7F6F3] text-[#1A1A1A]">
 
@@ -41,51 +29,7 @@
         <main class="mx-auto max-w-[1440px] px-6 py-10 lg:px-10">
             <h1 class="text-[32px] font-bold text-[#1A1A1A]">Мероприятия</h1>
 
-            {{-- Фильтры категорий --}}
-            <div class="mt-6 flex flex-wrap gap-3">
-                @foreach ($categories as $cat)
-                    <a href="{{ route('events.index', ['category' => $cat === 'Все' ? null : $cat]) }}"
-                       class="rounded-full px-5 py-2 text-[14px] transition
-                   {{ $activeCategory === $cat
-                        ? 'bg-[#2E7D4F] text-white'
-                        : 'bg-white text-[#1A1A1A] shadow-sm hover:bg-[#E8F5E9]' }}">
-                        {{ $cat }}
-                    </a>
-                @endforeach
-            </div>
-
-            <p class="mt-6 text-[14px] text-[#6B6B6B]">
-                Найдено {{ count($events) }} {{ trans_choice('мероприятие|мероприятия|мероприятий', count($events)) }}
-            </p>
-
-            {{-- Сетка карточек --}}
-            <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                @forelse ($events as $event)
-                    <article class="overflow-hidden rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.08)]">
-                        <div class="relative h-[140px] bg-[#2E7D4F]">
-                            @if (!empty($event['image']))
-                                <img src="{{ $event['image'] }}" alt="{{ $event['title'] }}" class="h-full w-full object-cover">
-                            @endif
-                            <span class="absolute left-4 top-4 rounded-lg bg-[#F4A261] px-3 py-1 text-[12px] font-semibold text-white">
-                            {{ $event['date'] }}
-                        </span>
-                        </div>
-                        <div class="p-5">
-                            <h2 class="text-[16px] font-semibold text-[#1A1A1A]">{{ $event['title'] }}</h2>
-                            <p class="mt-2 text-[13px] font-semibold text-[#2E7D4F]">
-                                Осталось {{ $event['seats'] }}
-                                {{ $event['seats'] == 1 ? 'место' : ($event['seats'] < 5 ? 'места' : 'мест') }}
-                            </p>
-                            <a href="{{ route('events.show', $event['id']) }}"
-                               class="mt-5 inline-flex rounded-[10px] bg-[#2E7D4F] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-[#1B5E3A]">
-                                Записаться
-                            </a>
-                        </div>
-                    </article>
-                @empty
-                    <p class="col-span-full py-16 text-center text-[#6B6B6B]">Мероприятий пока нет</p>
-                @endforelse
-            </div>
+            <livewire:event-catalogue />
         </main>
 
         {{-- Footer --}}

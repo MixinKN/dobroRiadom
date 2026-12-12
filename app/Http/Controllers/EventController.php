@@ -2,45 +2,40 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\EventParticipation;
+use App\Livewire\EventCatalogue;
+use App\Models\Event;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class EventController extends Controller
 {
-    public function index()
+    public function index(Request $request): View
     {
+        $request->validate(EventCatalogue::RULES, EventCatalogue::MESSAGES);
+
         return view('events.index');
     }
 
-    public function show($id)
+    public function show(Request $request, string $id): View
     {
-        return view('events.show', ['event' => [
-            'id' => $id,
-            'title' => 'Помощь приюту для животных',
-            'category' => 'Животные',
-            'image' => null,
-            'seats_left' => 7,
-            'seats_total' => 25,
-            'date' => '12 ноября 2026',
-            'time' => '10:00 – 14:00',
-            'address' => 'Москва, ул. Примерная, 12',
-            'metro' => 'м. Сокольники',
-            'hours' => 4,
-            'description' => 'Помогаем приюту: уборка вольеров, выгул собак, кормление и общение с питомцами. Нужны волонтёры от 18 лет. Возьмите сменную одежду и хорошее настроение.',
-            'coordinator' => [
-                'name' => 'Мария Ковалёва',
-                'role' => 'Ответственный координатор',
-                'photo' => null,
-            ],
-            'organization' => [
-                'name' => 'Приют «Друг»',
-                'role' => 'Партнёр мероприятия',
-            ],
-            'is_registered' => false,
-        ]]);
+        $event = Event::signupState($request->user('web')?->id)->with(['category', 'coverPhoto', 'photos', 'coordinator:id,name'])->findOrFail($id);
+
+        return view('events.show', compact('event'));
     }
 
-    public function register(Request $request, $id)
+    public function register(Request $request, string $id, EventParticipation $actions): RedirectResponse
     {
-        return back()->with('success', 'Вы записаны на мероприятие');
+        $actions->register($request->user(), $id);
+
+        return redirect()->route('events.show', $id)->with('status', 'Вы записаны на мероприятие.');
+    }
+
+    public function cancel(Request $request, string $id, EventParticipation $actions): RedirectResponse
+    {
+        $actions->cancelRegistration($request->user(), $id);
+
+        return redirect()->route('cabinet')->with('status', 'Запись отменена.');
     }
 }

@@ -4,52 +4,6 @@
 @section('title', 'Новости — Добро рядом')
 
 @section('content')
-    @php
-        $newsItems = $newsItems ?? [
-            [
-                'id' => 1,
-                'title' => 'Итоги ноября: 860 часов добра',
-                'date' => '5 ноября 2026',
-                'excerpt' => 'За месяц волонтёры провели 18 мероприятий и помогли тысячам людей.',
-                'image' => null,
-            ],
-            [
-                'id' => 2,
-                'title' => 'Открыт набор на декабрьские акции',
-                'date' => '10 ноября 2026',
-                'excerpt' => 'Записывайтесь на экологические и социальные мероприятия декабря.',
-                'image' => null,
-            ],
-            [
-                'id' => 3,
-                'title' => 'Фотоотчёт: уборка парка «Сокольники»',
-                'date' => '28 октября 2026',
-                'excerpt' => '40 волонтёров собрали более 200 мешков мусора за один день.',
-                'image' => null,
-            ],
-            [
-                'id' => 4,
-                'title' => 'Новые партнёры центра',
-                'date' => '20 октября 2026',
-                'excerpt' => 'К нам присоединились Фонд «Помощь» и ВУЗ «Дружба».',
-                'image' => null,
-            ],
-            [
-                'id' => 5,
-                'title' => 'Благодарственные письма за октябрь',
-                'date' => '15 октября 2026',
-                'excerpt' => 'Волонтёры с 20+ часами получили официальные благодарности.',
-                'image' => null,
-            ],
-            [
-                'id' => 6,
-                'title' => 'Как записаться на первое мероприятие',
-                'date' => '1 октября 2026',
-                'excerpt' => 'Краткая инструкция для новых волонтёров центра «Добро рядом».',
-                'image' => null,
-            ],
-        ];
-    @endphp
 
     <div class="min-h-screen bg-[#F7F6F3] text-[#1A1A1A]">
 
@@ -76,34 +30,15 @@
             <h1 class="text-[32px] font-bold text-[#1A1A1A]">Новости</h1>
             <p class="mt-2 text-[15px] text-[#6B6B6B]">Все материалы волонтёрского центра</p>
 
+            @include('layouts.catalogue-filter', ['dateField' => 'published_at', 'defaultDirection' => 'desc'])
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @forelse ($newsItems as $item)
-                    <article class="overflow-hidden rounded-2xl bg-white shadow-[0_4px_16px_rgba(0,0,0,0.08)]">
-                        <div class="h-[180px] bg-[#2E7D4F]">
-                            @if (!empty($item['image']))
-                                <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}" class="h-full w-full object-cover">
-                            @endif
-                        </div>
-                        <div class="p-5">
-                            <p class="text-[13px] text-[#6B6B6B]">{{ $item['date'] }}</p>
-                            <h2 class="mt-2 text-[16px] font-semibold leading-snug text-[#1A1A1A]">
-                                {{ $item['title'] }}
-                            </h2>
-                            @if (!empty($item['excerpt']))
-                                <p class="mt-3 text-[14px] leading-relaxed text-[#6B6B6B]">
-                                    {{ $item['excerpt'] }}
-                                </p>
-                            @endif
-                            <a href="{{ route('news.show', $item['id']) }}"
-                               class="mt-4 inline-block text-[14px] font-semibold text-[#2E7D4F] hover:underline">
-                                Читать →
-                            </a>
-                        </div>
-                    </article>
+                    @include('news.card')
                 @empty
                     <p class="col-span-full py-16 text-center text-[#6B6B6B]">Новостей пока нет</p>
                 @endforelse
             </div>
+            {{ $newsItems->links() }}
         </main>
 
         {{-- Footer --}}

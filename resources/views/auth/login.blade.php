@@ -23,6 +23,7 @@
         <div class="flex flex-1 items-center justify-center px-6 py-12">
             <div class="w-full max-w-[520px] rounded-2xl bg-white p-10 shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
                 <h1 class="text-[28px] font-bold text-[#1A1A1A]">Вход</h1>
+                @if (session('status')) <p role="status">{{ session('status') }}</p> @endif
 
                 @if ($errors->any())
                     <div class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
